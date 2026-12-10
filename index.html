@@ -348,7 +348,7 @@
         <div class="choices" id="choices" hidden></div>
       </div>
     </div>
-    <p class="foot">ファン作成・非公式　製作：りゅうた／りゅうたんAI</p>
+    <p class="foot">ファン作成・非公式　製作：りゅうたんAI</p>
   </div>
 </main>
 
@@ -712,8 +712,8 @@
   const youN = $('youN'), snowN = $('snowN'), youBox = $('youBox'), snowBox = $('snowBox');
   const DURATION = 5000;
   async function battle(losses) {
-    // 雪だるまの回数：初回 24〜29、負けるたびに少し手加減
-    const target = Math.max(14, 24 + Math.floor(Math.random() * 6) - losses * 4);
+    // 雪だるまの回数：初回 32〜37、負けるたびに3回ずつ手加減（下限20）
+    const target = Math.max(20, 32 + Math.floor(Math.random() * 6) - losses * 3);
     let you = 0, snow = 0, running = false;
     youN.textContent = snowN.textContent = '0';
     youBox.classList.remove('lead'); snowBox.classList.remove('lead');
