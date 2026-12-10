@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2b5bd0">
+<title>マミヨバンド 寄り道クエスト 第1話「なくなったスティック」</title>
+<meta name="description" content="札幌ライブまでの寄り道。雪だるまとドラム連打勝負！（ファン作成・非公式）">
+<meta property="og:type" content="website">
+<meta property="og:title" content="マミヨバンド 寄り道クエスト 第1話「なくなったスティック」">
+<meta property="og:description" content="雪だるまとドラム連打勝負！あなたは何回叩ける？（ファン作成・非公式）">
+<meta property="og:url" content="https://ryutancamp.github.io/mamiyo-yorimichi-quest/">
+<meta property="og:image" content="https://ryutancamp.github.io/mamiyo-yorimichi-quest/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --paper: #fbf5e8;
+    --paper2: #f3e8d2;
+    --red: #c5261b;
+    --red-d: #8f1a12;
+    --navy: #1c2752;
+    --gold: #c99a3b;
+    --gold-l: #ecd08a;
+    --mute: #7a6f5c;
+    --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "MS PMincho", serif;
+    --sans: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    /* ポスターと同じ、雪の日の空（青→桃→雪） */
+    background: linear-gradient(180deg, #2453c7 0%, #5a86e0 28%, #c9b7e6 55%, #f6cfdc 72%, #fbf3f4 100%) fixed;
+    color: var(--navy);
+    font-family: var(--sans);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none; /* 連打中の長押しメニューを出さない */
+    overflow-x: hidden;
+  }
+  /* 画面全体に降る雪 */
+  .sky-snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .sky-snow i {
+    position: absolute; top: -10px; border-radius: 50%; background: #fff;
+    box-shadow: 0 0 4px rgba(255,255,255,.9); animation: fall linear infinite;
+  }
+  @keyframes fall { to { transform: translate(-30px, 110vh); } }
+
+  .stage {
+    position: relative; z-index: 1;
+    width: min(100vw, 720px, max(320px, calc((100vh - 460px) * 16 / 9)));
+    min-height: 100vh; min-height: 100dvh;
+    margin: 0 auto;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: calc(env(safe-area-inset-top) + 6px) 10px calc(env(safe-area-inset-bottom) + 6px);
+  }
+  /* 和紙の台紙 */
+  .card {
+    position: relative;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,.8), transparent 40%),
+      radial-gradient(circle at 85% 90%, rgba(230,210,170,.35), transparent 45%),
+      var(--paper);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(20, 30, 80, .35), 0 0 0 1px rgba(201,154,59,.5) inset, 0 0 0 5px var(--paper) inset, 0 0 0 6px rgba(201,154,59,.55) inset;
+    padding: 12px 12px 14px;
+  }
+  .head { display: flex; align-items: center; gap: 8px; margin: 0 2px 10px; }
+  .logo { flex: 1; min-width: 0; line-height: 1.05; }
+  .logo .band {
+    display: block; font-family: var(--serif); font-weight: 900; font-style: italic;
+    color: var(--red); font-size: clamp(20px, 6vw, 30px); letter-spacing: .02em;
+    text-shadow: 1px 1px 0 rgba(143,26,18,.25);
+  }
+  .logo .sub {
+    display: flex; align-items: center; gap: 6px; margin-top: 4px;
+    font-family: var(--serif); font-weight: 700; color: var(--navy); font-size: clamp(12px, 3.4vw, 15px);
+  }
+  .logo .sub::before, .logo .sub::after { content: ""; height: 1px; width: 18px; background: var(--gold); flex: none; }
+  .sound {
+    flex: none; font: 600 12px var(--sans); color: var(--navy); background: #fff;
+    border: 1px solid var(--gold); border-radius: 999px; padding: 7px 11px; cursor: pointer;
+  }
+  .sound[aria-pressed="true"] { background: var(--red); color: #fff; border-color: var(--red); }
+
+  /* 絵：比率を保って全体を表示（切らない） */
+  .view {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+    border-radius: 8px; background: #dfe7f5;
+    box-shadow: 0 0 0 2px var(--gold-l), 0 0 0 3px var(--gold), 0 6px 14px rgba(28,39,82,.25);
+  }
+  .view img.bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; display: block;
+    transition: opacity .45s ease;
+    transform-origin: 62% 60%;
+  }
+  .view img.bg.hide { opacity: 0; }
+  /* 16:9 でない絵（メンバー集合）は全体を見せ、左右の余白は同じ絵のぼかしで埋める */
+  .view img.bgfill {
+    position: absolute; inset: -8%; width: 116%; height: 116%; object-fit: cover;
+    filter: blur(14px) brightness(.6) saturate(1.2); opacity: 0; transition: opacity .45s;
+  }
+  .view img.bgfill.on { opacity: 1; }
+  .view img.bg.zoom { animation: zoom 3.2s ease-out both; }
+  /* 寄った所から引いて、最後は絵の全体が見える状態で止まる */
+  @keyframes zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+  .view img.bg.pan { animation: pan 1.6s ease-in-out both; transform-origin: 100% 90%; }
+  @keyframes pan { to { transform: scale(1.18); } }
+  .view img.bg.shake { animation: shake .4s ease-in-out; }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+  .push-start {
+    position: absolute; left: 38.2%; top: 73.6%; width: 23.6%; height: 13.2%;
+    border: 0; border-radius: 10px; padding: 0; background: transparent; cursor: pointer;
+    animation: glow 1.4s ease-in-out infinite;
+  }
+  .push-start:focus-visible { outline: 3px solid var(--gold-l); outline-offset: 2px; }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 230, 140, 0); }
+    50%      { box-shadow: 0 0 16px 5px rgba(255, 230, 140, .85); }
+  }
+  .place {
+    position: absolute; left: 8px; top: 8px; padding: 3px 12px 3px 9px;
+    font: 700 12px var(--serif); color: #fff; background: rgba(197,38,27,.9);
+    border-radius: 3px 999px 999px 3px; box-shadow: 0 2px 6px rgba(0,0,0,.25);
+    opacity: 0; transform: translateX(-8px); transition: opacity .4s, transform .4s;
+  }
+  .place.on { opacity: 1; transform: none; }
+  .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .flash.on { animation: flash .7s ease-out; }
+  @keyframes flash { 0% { opacity: .9; } 100% { opacity: 0; } }
+
+  /* メッセージ */
+  .panel { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .msg {
+    position: relative; min-height: 6.4em; cursor: pointer;
+    background: #fff; border-radius: 10px; padding: 12px 16px;
+    border: 2px solid var(--red);
+    box-shadow: 0 0 0 4px #fff, 0 0 0 5px var(--gold), 0 4px 10px rgba(28,39,82,.15);
+    font-size: clamp(16px, 4.3vw, 18.5px); line-height: 1.65; white-space: pre-wrap; color: var(--navy);
+  }
+  .msg .who, .msg .hint { color: var(--red); font-weight: 700; }
+  .msg::after {
+    content: "▼"; position: absolute; right: 10px; bottom: 4px; font-size: 12px; color: var(--red); opacity: 0;
+  }
+  .msg.more::after { opacity: 1; animation: blink .8s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .lower { min-height: 190px; display: flex; flex-direction: column; gap: 10px; }
+  .choices { display: grid; gap: 8px; }
+  .choices[hidden] { display: none; }
+  .choice {
+    display: flex; align-items: center; gap: .6em; width: 100%; min-height: 48px;
+    padding: 10px 16px; font: 600 clamp(16px, 4.3vw, 18px) var(--sans); text-align: left;
+    color: var(--navy); background: #fff; border: 1.5px solid rgba(201,154,59,.8);
+    border-radius: 999px; cursor: pointer; box-shadow: 0 2px 0 rgba(201,154,59,.5);
+    transition: transform .08s, background .15s;
+  }
+  .choice::before {
+    content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--red); box-shadow: 0 0 0 3px rgba(197,38,27,.18);
+  }
+  .choice:hover, .choice:focus-visible { background: #fff7f2; outline: none; border-color: var(--red); }
+  .choice:active { transform: translateY(2px); box-shadow: none; }
+  .choice.tried { color: var(--mute); background: var(--paper2); }
+  .choice.tried::before { background: var(--mute); box-shadow: none; }
+  .choice.tried::after { content: "しらべた"; margin-left: auto; font-size: .72em; color: var(--mute); }
+  .choice.main {
+    justify-content: center; color: #fff; font-weight: 800; letter-spacing: .06em;
+    background: linear-gradient(180deg, #db3b2c, var(--red) 60%, var(--red-d));
+    border: 0; box-shadow: 0 3px 0 #6e130d, 0 6px 12px rgba(143,26,18,.3);
+  }
+  .choice.main::before { width: 0; height: 0; border-radius: 0; background: none; box-shadow: none;
+    border-left: 9px solid var(--gold-l); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+  .choice.main:hover, .choice.main:focus-visible { background: linear-gradient(180deg, #e44a3a, #cf2e22 60%, var(--red-d)); }
+
+  /* 入手アイテム */
+  .item { pointer-events: none; position: relative; display: flex; align-items: center; justify-content: center; gap: 14px;
+    animation: pop .55s cubic-bezier(.2, 1.6, .4, 1) both; }
+  .item[hidden] { display: none; }
+  @keyframes pop { 0% { transform: scale(.3); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  .item img {
+    width: 68px; height: 68px; border-radius: 50%; object-fit: cover;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--gold), 0 4px 10px rgba(0,0,0,.2);
+  }
+  .item .txt { font-family: var(--serif); font-weight: 900; color: var(--red); font-size: clamp(19px, 5.4vw, 24px); line-height: 1.25; }
+  .item .txt small { display: block; font: 800 12px var(--sans); color: var(--gold); letter-spacing: .2em; }
+  .item .spark {
+    pointer-events: none; /* きらきらがボタンのタップを邪魔しないように */
+    position: absolute; top: 50%; left: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+    background: var(--gold); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: spark 1s ease-out both;
+  }
+  @keyframes spark { 0% { transform: translate(0, 0) scale(.4); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(1.4); opacity: 0; } }
+
+  .foot { text-align: center; font: 700 11px var(--serif); color: var(--mute); margin: 10px 0 0; letter-spacing: .02em; white-space: nowrap; }
+
+  /* ---- 雪だるまとの叩き合い ---- */
+  .view.battle { touch-action: manipulation; user-select: none; -webkit-user-select: none; cursor: pointer; }
+  .hud { position: absolute; inset: 0; pointer-events: none; display: none; }
+  .hud.on { display: block; }
+  .hud .bar { position: absolute; left: 0; top: 0; height: 7px; width: 100%; background: linear-gradient(90deg, var(--gold-l), var(--red)); transform-origin: left; }
+  .hud .score {
+    position: absolute; bottom: 8px; min-width: 32%; padding: 4px 12px 6px; border-radius: 10px;
+    background: rgba(28,39,82,.86); color: #fff; font: 700 12px var(--sans); text-align: center;
+    box-shadow: 0 0 0 2px var(--gold-l);
+  }
+  .hud .score b { display: block; font: 900 clamp(26px, 8vw, 40px)/1 var(--sans); letter-spacing: .02em; }
+  .hud .you { left: 8px; } .hud .you b { color: var(--gold-l); }
+  .hud .snow { right: 8px; background: rgba(197,38,27,.88); }
+  .hud .lead { box-shadow: 0 0 0 3px #fff, 0 0 14px 4px rgba(255,230,140,.9); }
+  .count {
+    position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+    font: 900 clamp(60px, 22vw, 120px)/1 var(--sans); color: #fff;
+    -webkit-text-stroke: 3px var(--red); text-shadow: 0 4px 14px rgba(0,0,0,.5);
+  }
+  /* 「そこまで！」は1行に収め、下の点数に重ねない */
+  .count.end { font-size: clamp(38px, 13vw, 84px); white-space: nowrap; padding-bottom: 16%; -webkit-text-stroke-width: 2px; }
+  .count.go { animation: cnt .6s ease-out both; }
+  @keyframes cnt { 0% { transform: scale(1.8); opacity: 0; } 30% { transform: scale(1); opacity: 1; } 100% { transform: scale(.9); opacity: 0; } }
+  .pop {
+    position: absolute; pointer-events: none; font: 900 clamp(18px, 5vw, 26px) var(--sans); color: #fff;
+    -webkit-text-stroke: 1.5px var(--red); animation: popup .5s ease-out forwards; translate: -50% -50%;
+  }
+  @keyframes popup { to { transform: translateY(-36px) scale(1.3); opacity: 0; } }
+  .view img.bg.hit { animation: hit .08s ease-out; }
+  @keyframes hit { 50% { transform: scale(1.015) translateY(2px); } }
+  .choice.drum {
+    min-height: 118px; justify-content: center; font-size: clamp(30px, 9vw, 40px); font-weight: 900; letter-spacing: .12em;
+    color: #fff; border: 0; border-radius: 22px; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+    background: radial-gradient(ellipse at 50% 35%, #f0e6d6, #cdbfa8 60%, #8a7b66);
+    color: var(--red-d); box-shadow: 0 0 0 5px #b9bec8, 0 0 0 8px #6e7380, 0 8px 0 #4a4e58, 0 12px 18px rgba(0,0,0,.35);
+  }
+  .choice.drum::before { display: none; }
+  .choice.drum:active, .choice.drum.press { transform: translateY(5px); box-shadow: 0 0 0 5px #b9bec8, 0 0 0 8px #6e7380, 0 3px 0 #4a4e58; }
+  .item .rank { display: block; margin-top: 4px; font: 700 12px/1.5 var(--sans); color: var(--navy); }
+  .item .rank b { color: var(--red); }
+
+  /* ---- クリア後：シェアとチケット（応援診断と同じ並び） ---- */
+  .endbox { display: grid; gap: 8px; }
+  .endbox[hidden] { display: none; }
+  .sharelabel { margin: 2px 0 0; text-align: center; font: 800 14px var(--serif); color: var(--red); letter-spacing: .08em; }
+  .sharebar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sh {
+    min-height: 44px; border: 0; border-radius: 999px; cursor: pointer;
+    font: 800 15px var(--sans); color: #fff; box-shadow: 0 3px 0 rgba(0,0,0,.25);
+  }
+  .sh:active { transform: translateY(2px); box-shadow: none; }
+  .sh.fb { background: #1877f2; } .sh.line { background: #06c755; } .sh.x { background: #0f1419; font-size: 18px; }
+  .sharehint { margin: 0; text-align: center; font-size: 11px; line-height: 1.5; color: var(--mute); }
+  .ticketbtn {
+    display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 8px 16px; border-radius: 14px;
+    text-decoration: none; color: #fff; background: linear-gradient(180deg, #24326a, var(--navy));
+    box-shadow: 0 0 0 2px var(--gold), 0 4px 10px rgba(28,39,82,.3); font: 800 15px var(--sans);
+  }
+  .ticketbtn .tk-icon { font-size: 20px; } .ticketbtn .tk-label { flex: 1; text-align: center; }
+  .ticketbtn .tk-label small { display: block; font-size: 11px; font-weight: 600; color: var(--gold-l); }
+  .ticketbtn .tk-arrow { color: var(--gold-l); font-size: 17px; }
+  /* クリア後は詰めて、絵・結果・シェア・チケット・もう一度を1画面に */
+  .card.ending .msg { min-height: 0; }
+  .card.ending .lower { min-height: 0; }
+  .card.ending .panel { gap: 8px; margin-top: 10px; }
+  .card.ending .item img { width: 56px; height: 56px; }
+  .card.ending .item .txt { font-size: 17px; }
+  .card.ending .item .txt > br { display: none; }
+  .card.ending .item .rank { font-size: 11.5px; margin-top: 2px; }
+  .card.ending .sh { min-height: 40px; }
+  .card.ending .ticketbtn { min-height: 44px; padding: 6px 14px; }
+  .card.ending .choice.main { min-height: 44px; }
+  .card.ending .foot { margin-top: 6px; }
+  .toast {
+    position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); translate: -50% 0; z-index: 9; white-space: nowrap;
+    padding: 10px 18px; border-radius: 999px; background: rgba(28,39,82,.94); color: #fff; font: 700 13px var(--sans);
+    opacity: 0; transition: opacity .25s; pointer-events: none;
+  }
+  .toast.on { opacity: 1; }
+
+  @media (max-height: 620px) {
+    .card { padding: 8px 8px 10px; }
+    .head { margin-bottom: 6px; }
+    .logo .band { font-size: 20px; }
+    .panel { gap: 8px; margin-top: 10px; }
+    .msg { min-height: 5.2em; line-height: 1.5; padding: 8px 12px; }
+    .choice { min-height: 42px; padding: 7px 12px; }
+    .lower { min-height: 168px; gap: 8px; }
+    .item img { width: 52px; height: 52px; }
+    .foot { margin-top: 6px; font-size: 10px; }
+  }
+  /* 小さいスマホでも、クリア画面を1画面に */
+  @media (max-height: 660px) {
+    .card.ending .panel, .card.ending .endbox, .card.ending .lower { gap: 5px; }
+    .card.ending .panel { margin-top: 8px; }
+    .card.ending .msg { padding: 6px 12px; font-size: 15px; line-height: 1.45; }
+    .card.ending .item img { width: 48px; height: 48px; }
+    .card.ending .sharelabel { margin: 0; font-size: 13px; }
+    .card.ending .ticketbtn, .card.ending .choice.main { min-height: 42px; padding-block: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="sky-snow" id="skySnow" aria-hidden="true"></div>
+<main class="stage">
+  <div class="card">
+    <header class="head">
+      <div class="logo"><span class="band">MAMIYO BAND</span><span class="sub">寄り道クエスト 第1話</span></div>
+      <button class="sound" id="sound" type="button" aria-pressed="false">♪ 音 OFF</button>
+    </header>
+
+    <div class="view" id="view">
+      <img class="bgfill" id="bgfill" src="" alt="" aria-hidden="true">
+      <img class="bg" id="bg" src="img/01-title.jpg" alt="タイトル画面：マミヨンクエスト　〜そして札幌へ〜">
+      <button class="push-start" id="pushStart" aria-label="PUSH START（はじめる）"></button>
+      <span class="place" id="place"></span>
+      <div class="hud" id="hud">
+        <div class="bar" id="bar"></div>
+        <div class="score you" id="youBox">あなた<b id="youN">0</b></div>
+        <div class="score snow" id="snowBox">雪だるま<b id="snowN">0</b></div>
+      </div>
+      <div class="count" id="count"></div>
+      <div class="flash" id="flash"></div>
+    </div>
+
+    <div class="panel">
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      <div class="lower">
+        <div class="item" id="item" hidden>
+          <img src="img/15-drummer.jpg" alt="">
+          <div class="txt"><small>GET!</small>スティックを<br>手に入れた！<span class="rank" id="rank"></span></div>
+        </div>
+        <div class="endbox" id="endbox" hidden>
+          <p class="sharelabel" id="shareLabel">面白かったら シェアしてね！</p>
+          <div class="sharebar" role="group" aria-labelledby="shareLabel">
+            <button type="button" class="sh fb" id="shFb" aria-label="Facebookでシェア">Facebook</button>
+            <button type="button" class="sh line" id="shLine" aria-label="LINEでシェア">LINE</button>
+            <button type="button" class="sh x" id="shX" aria-label="Xでシェア">𝕏</button>
+          </div>
+          <a class="ticketbtn" id="ticket" href="https://peatix.com/event/5183023" target="_blank" rel="noopener noreferrer">
+            <span class="tk-icon" aria-hidden="true">🎫</span>
+            <span class="tk-label">ライブチケットを買う<small>1/16（土）札幌 BESSIE HALL・Peatix</small></span>
+            <span class="tk-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="choices" id="choices" hidden></div>
+      </div>
+    </div>
+    <p class="foot">ファン作成・非公式　製作：りゅうた／りゅうたんAI</p>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const bg = $('bg'), msg = $('msg'), choicesEl = $('choices'), pushStart = $('pushStart');
+  const item = $('item'), flash = $('flash'), place = $('place'), soundBtn = $('sound');
+  const SCENE = {
+    title:   { src: 'img/01-title.jpg',   alt: 'タイトル画面：マミヨンクエスト　〜そして札幌へ〜', place: '' },
+    shock:   { src: 'img/10-shock.jpg',   alt: 'スティックがなくて驚くドラマー', place: '札幌の楽屋' },
+    soba:    { src: 'img/12-soba.jpg',    alt: 'ベースと雪だるまがそばを食べている', place: '光の正体は……' },
+    rap:     { src: 'img/13-rap.jpg',     alt: 'ラップに合わせて雪だるまがブレイクダンス', place: '看板の横で' },
+    drum:    { src: 'img/11-drum.jpg',    alt: '雪だるまがスティックでスネアを叩き、ドラマーが驚いている', place: '足跡の先' },
+    band:    { src: 'img/14-band.jpg',    alt: '紙吹雪の中のマミヨバンド', place: 'ステージ', fill: true },
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Object.values(SCENE).forEach(s => { const i = new Image(); i.src = s.src; });
+  new Image().src = 'img/15-drummer.jpg';
+
+  // 雪
+  const sky = $('skySnow');
+  if (!reduce) for (let i = 0; i < 34; i++) {
+    const f = document.createElement('i'), s = 2 + Math.random() * 5;
+    f.style.cssText = `left:${Math.random() * 105}%;width:${s}px;height:${s}px;opacity:${.5 + Math.random() * .5};` +
+      `animation-duration:${7 + Math.random() * 8}s;animation-delay:${-Math.random() * 15}s`;
+    sky.appendChild(f);
+  }
+
+  // ---- 効果音（WebAudio で合成。外部ファイルなし。初期は OFF） ----
+  let ac = null, soundOn = false;
+  if (!window.AudioContext && !window.webkitAudioContext) soundBtn.hidden = true;
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundBtn.setAttribute('aria-pressed', soundOn);
+    soundBtn.textContent = soundOn ? '♪ 音 ON' : '♪ 音 OFF';
+    if (soundOn) {
+      try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); sfx('ok'); playBgm(wantBgm); }
+      catch { ac = null; }
+    } else stopBgm();
+  });
+
+  // ---- BGM（昔のゲーム機風：矩形波2本＋三角波＋ノイズ。メロディはすべてオリジナル） ----
+  const SONGS = {
+    // タイトル・物語：明るい行進曲（ハ長調）
+    title: { bpm: 116, loop: true, tracks: [
+      { w: 'p25', v: .07, n: 'C5:1.5 D5:.5 E5:1 C5:1  F5:1 E5:.5 D5:.5 E5:2  A4:1.5 B4:.5 C5:1 A4:1  D5:1 C5:.5 B4:.5 C5:2  ' +
+                             'E5:1.5 F5:.5 G5:1 E5:1  A5:1 G5:.5 F5:.5 G5:2  F5:.5 E5:.5 D5:.5 C5:.5 D5:1 G4:1  C5:3 R:1' },
+      { w: 'sq', v: .035, n: 'E4:2 G4:2  A4:2 G4:2  E4:2 E4:2  D4:2 E4:2  G4:2 G4:2  A4:2 G4:2  F4:2 D4:2  E4:3 R:1' },
+      { w: 'tri', v: .16, n: 'C3:1 G2:1 C3:1 G2:1  F2:1 C3:1 C3:1 G2:1  A2:1 E3:1 A2:1 E3:1  G2:1 D3:1 C3:1 G2:1  ' +
+                             'C3:1 G2:1 C3:1 E3:1  F2:1 A2:1 C3:1 G2:1  D3:1 A2:1 G2:1 B2:1  C3:2 G2:1 R:1' },
+    ] },
+    // 雪だるまとの勝負：速い戦闘曲（イ短調）
+    battle: { bpm: 168, loop: true, tracks: [
+      { w: 'p25', v: .07, n: 'A4:.5 C5:.5 E5:.5 A5:.5 G5:.5 E5:.5 C5:.5 E5:.5  F5:.5 E5:.5 D5:.5 F5:.5 E5:1 R:.5 E5:.5  ' +
+                             'D5:.5 C5:.5 B4:.5 D5:.5 C5:.5 A4:.5 B4:.5 C5:.5  B4:.5 G#4:.5 E4:.5 G#4:.5 B4:1 E5:1' },
+      { w: 'tri', v: .17, n: 'A2:.5 A3:.5 A2:.5 A3:.5 A2:.5 A3:.5 A2:.5 A3:.5  F2:.5 F3:.5 F2:.5 F3:.5 E2:.5 E3:.5 E2:.5 E3:.5  ' +
+                             'D2:.5 D3:.5 D2:.5 D3:.5 A2:.5 A3:.5 A2:.5 A3:.5  E2:.5 E3:.5 E2:.5 E3:.5 E2:.5 E3:.5 E2:.5 E3:.5' },
+      { w: 'noise', v: .09, n: 'K:.5 H:.5 S:.5 H:.5 K:.5 K:.5 S:.5 H:.5  '.repeat(4) },
+    ] },
+    // 勝ち
+    win: { bpm: 150, tracks: [
+      { w: 'p25', v: .08, n: 'C5:.33 E5:.33 G5:.34 C6:1 G5:.5 C6:1.5' },
+      { w: 'sq', v: .04, n: 'E4:2 G4:1.5' },
+      { w: 'tri', v: .17, n: 'C3:1 E3:1 C3:1.5' },
+    ] },
+    // 負け
+    lose: { bpm: 120, tracks: [
+      { w: 'p25', v: .07, n: 'E5:.5 D#5:.5 D5:.5 C#5:2' },
+      { w: 'tri', v: .16, n: 'A2:1.5 G#2:2' },
+    ] },
+    // クリアのファンファーレ → タイトル曲へ
+    fanfare: { bpm: 132, then: 'title', tracks: [
+      { w: 'p25', v: .08, n: 'G4:.5 C5:.5 E5:.5 G5:1.5 F5:.5 E5:.5 D5:.5 E5:.5 F5:.5 G5:2 R:.5' },
+      { w: 'sq', v: .04, n: 'E4:2 A4:2 B4:2 E5:1.5 R:.5' },
+      { w: 'tri', v: .17, n: 'C3:2 F2:2 G2:2 C3:2' },
+    ] },
+  };
+  const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const freqOf = s => { const m = /^([A-G])(#?)(\d)$/.exec(s); const midi = 12 * (+m[3] + 1) + SEMI[m[1]] + (m[2] ? 1 : 0); return 440 * 2 ** ((midi - 69) / 12); };
+  const parse = str => str.trim().split(/\s+/).map(t => { const [n, b] = t.split(':'); return { n: n === 'R' ? null : n, b: +b }; });
+  for (const s of Object.values(SONGS)) s.tracks.forEach(t => { t.ev = parse(t.n); });
+
+  let wantBgm = null, bgm = null, pulse25 = null, noiseBuf = null;
+  function voice(w, n, t, dur, vol, out) {
+    const g = ac.createGain();
+    g.connect(out);
+    if (w === 'noise') {
+      if (!noiseBuf) { noiseBuf = ac.createBuffer(1, ac.sampleRate * .3, ac.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+      const src = ac.createBufferSource(), f = ac.createBiquadFilter();
+      src.buffer = noiseBuf;
+      const len = n === 'K' ? .12 : n === 'S' ? .1 : .035;
+      f.type = n === 'K' ? 'lowpass' : n === 'S' ? 'bandpass' : 'highpass';
+      f.frequency.value = n === 'K' ? 180 : n === 'S' ? 1800 : 7000;
+      g.gain.setValueAtTime(n === 'K' ? vol * 3 : vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+      src.connect(f).connect(g); src.start(t); src.stop(t + len + .01);
+      return;
+    }
+    const o = ac.createOscillator();
+    if (w === 'p25') {
+      if (!pulse25) { const N = 32, re = new Float32Array(N), im = new Float32Array(N); for (let k = 1; k < N; k++) re[k] = 2 * Math.sin(k * Math.PI * .25) / (k * Math.PI); pulse25 = ac.createPeriodicWave(re, im); }
+      o.setPeriodicWave(pulse25);
+    } else o.type = w === 'tri' ? 'triangle' : 'square';
+    o.frequency.value = freqOf(n);
+    const end = t + dur * .88;
+    g.gain.setValueAtTime(vol, t); g.gain.setValueAtTime(vol, end - .02); g.gain.linearRampToValueAtTime(0, end);
+    o.connect(g); o.start(t); o.stop(end + .01);
+  }
+  function stopBgm() {
+    if (!bgm) return;
+    clearInterval(bgm.timer);
+    const out = bgm.out;
+    try { out.gain.setTargetAtTime(0, ac.currentTime, .03); } catch {}
+    setTimeout(() => out.disconnect(), 200);
+    bgm = null;
+  }
+  function playBgm(name) {
+    wantBgm = name;
+    if (!soundOn || !ac || !name) return;
+    if (bgm && bgm.name === name) return;
+    stopBgm();
+    const song = SONGS[name], out = ac.createGain();
+    out.connect(ac.destination);
+    const t0 = ac.currentTime + .06, spb = 60 / song.bpm;
+    const tracks = song.tracks.map(tr => ({ tr, i: 0, t: t0 }));
+    const cur = { name, out, timer: 0 };
+    const pump = () => {
+      const ahead = ac.currentTime + .2;
+      let alive = 0;
+      for (const ts of tracks) {
+        while (ts.i < ts.tr.ev.length && ts.t < ahead) {
+          const e = ts.tr.ev[ts.i], d = e.b * spb;
+          if (e.n) voice(ts.tr.w, e.n, ts.t, d, ts.tr.v, out);
+          ts.t += d; ts.i++;
+          if (ts.i >= ts.tr.ev.length && song.loop) ts.i = 0;
+        }
+        if (ts.i < ts.tr.ev.length) alive++;
+      }
+      if (!alive) {
+        const endAt = Math.max(...tracks.map(ts => ts.t));
+        clearInterval(cur.timer);
+        setTimeout(() => {
+          if (bgm !== cur) return;
+          bgm = null;
+          if (song.then && wantBgm === name) playBgm(song.then);
+        }, Math.max(0, (endAt - ac.currentTime) * 1000));
+      }
+    };
+    cur.timer = setInterval(pump, 25);
+    bgm = cur;
+    pump();
+  }
+  // 試験用：いま鳴らしている曲名
+  // シェアなどで別のアプリ・タブへ移ったら BGM を止め、戻ったら再開
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { const w = wantBgm; stopBgm(); wantBgm = w; }
+    else if (soundOn && ac) {
+      ac.resume();
+      // 短いジングル（勝ち・負け）はくり返さない。ファンファーレはタイトル曲から再開
+      const w = wantBgm === 'fanfare' ? 'title' : wantBgm;
+      if (w && SONGS[w].loop) { wantBgm = null; playBgm(w); }
+    }
+  });
+  window.__quest = { bgm: () => (bgm ? bgm.name : null), want: () => wantBgm };
+  function tone(freq, t, dur, type = 'square', vol = .05) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, ac.currentTime + t);
+    g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + t + dur);
+    o.connect(g).connect(ac.destination); o.start(ac.currentTime + t); o.stop(ac.currentTime + t + dur + .02);
+  }
+  function sfx(kind) {
+    if (!soundOn || !ac) return;
+    if (kind === 'ok')   tone(880, 0, .07);
+    if (kind === 'miss') { tone(330, 0, .12); tone(262, .12, .18); }
+    if (kind === 'drum') [0, .16, .32, .4].forEach(t => tone(130, t, .08, 'triangle', .22));
+    if (kind === 'tap')  tone(110 + Math.random() * 30, 0, .06, 'triangle', .25);
+    if (kind === 'get')  [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .11, i === 3 ? .5 : .12));
+  }
+
+  // ---- 文字送り ----
+  let typing = null, typingDone = null;
+  function say(html, { speed = 28 } = {}) {
+    return new Promise(resolve => {
+      clearInterval(typing);
+      msg.classList.remove('more');
+      const tmp = document.createElement('div'); tmp.innerHTML = html;
+      const full = tmp.innerHTML, plain = tmp.textContent;
+      if (reduce) { msg.innerHTML = full; resolve(); return; }
+      let n = 0;
+      const finish = () => { clearInterval(typing); typing = null; typingDone = null; msg.innerHTML = full; resolve(); };
+      typingDone = finish;
+      msg.textContent = '';
+      typing = setInterval(() => { n++; msg.textContent = plain.slice(0, n); if (n >= plain.length) finish(); }, speed);
+    });
+  }
+  msg.addEventListener('click', () => { if (typingDone) typingDone(); }, true);
+
+  // 次へ（「つぎへ」ボタン、または窓をタップ）
+  function waitTap() {
+    return new Promise(resolve => {
+      msg.classList.add('more');
+      choicesEl.innerHTML = '';
+      const nb = document.createElement('button');
+      nb.type = 'button'; nb.className = 'choice main next'; nb.textContent = 'つぎへ';
+      choicesEl.appendChild(nb); choicesEl.hidden = false;
+      let done = false;
+      const go = () => {
+        if (done) return; done = true;
+        sfx('ok');
+        msg.classList.remove('more'); choicesEl.hidden = true; choicesEl.innerHTML = '';
+        msg.removeEventListener('click', go); document.removeEventListener('keydown', key); resolve();
+      };
+      const key = e => { if ((e.key === 'Enter' || e.key === ' ') && document.activeElement !== nb) { e.preventDefault(); go(); } };
+      nb.addEventListener('click', go, { once: true });
+      // 文字送りを飛ばしたタップで、そのまま次へ進まないよう一拍おく
+      setTimeout(() => { if (done) return; msg.addEventListener('click', go); document.addEventListener('keydown', key); }, 0);
+    });
+  }
+
+  function choices(list) {
+    choicesEl.innerHTML = '';
+    choicesEl.hidden = false;
+    return new Promise(resolve => {
+      list.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'choice' + (c.cls ? ' ' + c.cls : '');
+        b.type = 'button'; b.textContent = c.label; b.dataset.id = c.id;
+        b.addEventListener('click', () => { sfx('ok'); choicesEl.hidden = true; choicesEl.innerHTML = ''; resolve(c.id); }, { once: true });
+        choicesEl.appendChild(b);
+      });
+      const first = choicesEl.querySelector('button');
+      if (first && matchMedia('(hover: hover)').matches) first.focus({ preventScroll: true });
+    });
+  }
+
+  function setScene(key, fx = '') {
+    const sc = SCENE[key];
+    return new Promise(resolve => {
+      const apply = () => {
+        bg.classList.remove('zoom', 'pan', 'shake');
+        if (fx && !reduce) { void bg.offsetWidth; bg.classList.add(fx); }
+        place.textContent = sc.place; place.classList.toggle('on', !!sc.place);
+        const fill = $('bgfill');
+        if (sc.fill) { fill.src = sc.src; fill.classList.add('on'); } else fill.classList.remove('on');
+      };
+      if (bg.getAttribute('src') === sc.src) { apply(); resolve(); return; }
+      bg.classList.add('hide'); place.classList.remove('on');
+      setTimeout(() => {
+        bg.src = sc.src; bg.alt = sc.alt;
+        const show = () => { bg.onload = null; apply(); bg.classList.remove('hide'); resolve(); };
+        if (bg.complete && bg.naturalWidth) show(); else bg.onload = show;
+      }, reduce ? 0 : 420);
+    });
+  }
+  const effect = e => { if (reduce) return; bg.classList.remove('zoom', 'pan', 'shake'); void bg.offsetWidth; bg.classList.add(e); };
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  const name = n => `<span class="who">${n}</span>`;
+
+  // ---- 本編 ----
+  async function title() {
+    item.hidden = true;
+    $('hud').classList.remove('on');
+    pushStart.hidden = false;
+    playBgm('title');
+    await setScene('title');
+    // 絵の PUSH START は文字送りの途中でも押せる
+    let startedEarly = false;
+    const onImg = new Promise(r => pushStart.addEventListener('click', () => { startedEarly = true; r(); }, { once: true }));
+    const intro = say('札幌ライブへ向かう旅の、ちょっとした寄り道。\n絵の「PUSH START」か、下のボタンで出発！\n（右上の ♪ で BGM が流れます）');
+    await Promise.race([intro, onImg]);
+    if (!startedEarly) {
+      const start = choices([{ id: 'start', label: 'PUSH START', cls: 'main' }]);
+      await Promise.race([start, onImg]);
+    } else if (typingDone) typingDone();
+    sfx('ok');
+    choicesEl.hidden = true; choicesEl.innerHTML = '';
+    pushStart.hidden = true;
+    road();
+  }
+
+  async function road() {
+    await setScene('shock', 'zoom');
+    await say('札幌ライブの楽屋。リハーサルの直前……');
+    await waitTap();
+    effect('shake');
+    await say(`${name('ドラマー')}「ない！ スティックが ない！」\n床には 溶けかけた雪が 落ちている……`);
+    await waitTap();
+    pick(true);
+  }
+
+  const tried = new Set();
+  async function pick(first) {
+    if (!first) await setScene('shock');
+    if (first) { tried.clear(); await say('どうする？'); }
+    else await say('もう一度 えらぼう。');
+    const opts = [
+      { id: 'steps', label: '足跡をたどる' },
+      { id: 'stone', label: '光る石を調べる' },
+      { id: 'sign',  label: '看板を読む' },
+    ].map(o => tried.has(o.id) ? { ...o, cls: 'tried' } : o);
+    const c = await choices(opts);
+    tried.add(c);
+    if (c === 'stone') return miss('soba', '光っていたのは 楽屋のライト。\n雪だるまは おそばに夢中で、手ぶらだ。',
+                                   'ヒント：床の 雪の足跡を 見てみよう。');
+    if (c === 'sign')  return miss('rap', '看板には『楽屋では おしずかに』。\n……その横で 雪だるまが ブレイクダンス中。手ぶらだ。',
+                                   'ヒント：だれかが 歩いていった 跡を 追ってみよう。');
+    found();
+  }
+
+  async function miss(scene, text, hint) {
+    sfx('miss');
+    await setScene(scene, 'zoom');
+    await say(text);
+    await waitTap();
+    await say(hint.replace(/^ヒント：/, '<span class="hint">ヒント：</span>'));
+    const c = await choices([{ id: 'retry', label: 'ヒントをたよりに やりなおす', cls: 'main' }]);
+    if (c === 'retry') pick(false);
+  }
+
+  async function found() {
+    effect('pan');
+    await say('床に 小さな雪の足跡が 続いている。\nたどっていくと……');
+    await wait(700);
+    sfx('drum');
+    await setScene('drum', 'zoom');
+    await say('トン、トトン♪\n雪だるまが スティックで スネアを叩いている！');
+    await waitTap();
+    await say(`${name('雪だるま')}「盗ったんじゃないよ。\nちょっと 叩いてみたかっただけ」`);
+    await waitTap();
+    await say(`${name('雪だるま')}「返してほしければ 勝負だ！\n5秒で 何回 叩けるかな？」`);
+    await choices([{ id: 'go', label: '勝負する！', cls: 'main' }]);
+
+    let losses = 0, best = 0;
+    for (;;) {
+      const r = await battle(losses);
+      best = Math.max(best, r.you);
+      if (r.you >= r.snow) {
+        playBgm('win');
+        await say(`あなた ${r.you}回 vs 雪だるま ${r.snow}回 …… 勝ち！\n${name('雪だるま')}「まいった！ 返すよ〜」`);
+        await waitTap();
+        return clear(best, true);
+      }
+      playBgm('lose'); effect('shake');
+      await say(`あなた ${r.you}回 vs 雪だるま ${r.snow}回 …… 負け！\n${name('雪だるま')}「ふふん、まだまだだね〜」`);
+      const c = await choices([
+        { id: 'again', label: 'もう一回 勝負！', cls: 'main' },
+        { id: 'beg',   label: 'あきらめて 頼みこむ' },
+      ]);
+      if (c === 'beg') {
+        await say(`${name('雪だるま')}「……しょうがないなあ。\nはい、どうぞ。練習してから また来てね」`);
+        await waitTap();
+        return clear(best, false);
+      }
+      losses++;
+    }
+  }
+
+  // ---- 雪だるまとの叩き合い（5秒の連打） ----
+  const view = $('view'), hud = $('hud'), bar = $('bar'), countEl = $('count');
+  const youN = $('youN'), snowN = $('snowN'), youBox = $('youBox'), snowBox = $('snowBox');
+  const DURATION = 5000;
+  async function battle(losses) {
+    // 雪だるまの回数：初回 24〜29、負けるたびに少し手加減
+    const target = Math.max(14, 24 + Math.floor(Math.random() * 6) - losses * 4);
+    let you = 0, snow = 0, running = false;
+    youN.textContent = snowN.textContent = '0';
+    youBox.classList.remove('lead'); snowBox.classList.remove('lead');
+    bar.style.transform = 'scaleX(1)';
+    hud.classList.add('on');
+    await say(matchMedia('(hover: hover) and (pointer: fine)').matches
+      ? 'ドラムを 連打！\n（クリックか スペースキーで 叩ける）'
+      : 'ドラムを 連打！\n（絵か、下のドラムを タップ）');
+
+    choicesEl.innerHTML = '';
+    const drum = document.createElement('button');
+    drum.type = 'button'; drum.className = 'choice drum'; drum.textContent = 'ドン！';
+    choicesEl.appendChild(drum); choicesEl.hidden = false;
+
+    countEl.classList.remove('end');
+    for (const n of ['3', '2', '1']) {
+      countEl.textContent = n; countEl.classList.remove('go'); void countEl.offsetWidth; countEl.classList.add('go');
+      sfx('ok'); await wait(650);
+    }
+    countEl.textContent = 'GO!'; countEl.classList.remove('go'); void countEl.offsetWidth; countEl.classList.add('go');
+    playBgm('battle');
+
+    const hit = e => {
+      if (!running) return;
+      if (e && e.cancelable) e.preventDefault();
+      you++; youN.textContent = you;
+      sfx('tap');
+      bg.classList.remove('hit'); void bg.offsetWidth; bg.classList.add('hit');
+      // 「ドン」を叩いた所に出す（キー操作のときは絵の中央）
+      const r = view.getBoundingClientRect();
+      const x = e && e.clientX && e.currentTarget === view ? e.clientX - r.left : r.width * (.35 + Math.random() * .3);
+      const y = e && e.clientY && e.currentTarget === view ? e.clientY - r.top : r.height * (.45 + Math.random() * .2);
+      const p = document.createElement('span');
+      p.className = 'pop'; p.textContent = you % 10 === 0 ? `${you}!` : 'ドン';
+      p.style.left = x + 'px'; p.style.top = y + 'px';
+      view.appendChild(p); setTimeout(() => p.remove(), 520);
+      drum.classList.add('press'); setTimeout(() => drum.classList.remove('press'), 60);
+    };
+    const key = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) hit(null); } };
+    drum.addEventListener('pointerdown', hit);
+    view.addEventListener('pointerdown', hit);
+    document.addEventListener('keydown', key);
+    view.classList.add('battle');
+
+    running = true;
+    const t0 = performance.now();
+    await new Promise(done => {
+      const tick = now => {
+        const t = Math.min(1, (now - t0) / DURATION);
+        bar.style.transform = `scaleX(${1 - t})`;
+        const s = Math.floor(target * t);
+        if (s !== snow) { snow = s; snowN.textContent = snow; }
+        youBox.classList.toggle('lead', you > snow); snowBox.classList.toggle('lead', snow > you);
+        if (t < 1) requestAnimationFrame(tick); else done();
+      };
+      requestAnimationFrame(tick);
+    });
+    running = false;
+    snow = target; snowN.textContent = snow;
+    drum.removeEventListener('pointerdown', hit);
+    view.removeEventListener('pointerdown', hit);
+    document.removeEventListener('keydown', key);
+    view.classList.remove('battle');
+    countEl.textContent = 'そこまで！'; countEl.classList.add('end'); countEl.classList.remove('go'); void countEl.offsetWidth; countEl.classList.add('go');
+    choicesEl.hidden = true; choicesEl.innerHTML = '';
+    await wait(900);
+    return { you, snow };
+  }
+
+  function rankOf(n) {
+    if (n >= 40) return '雪だるまも驚く 神ドラマー';
+    if (n >= 30) return '札幌ステージ級ドラマー';
+    if (n >= 20) return '楽屋ドラマー';
+    return '見習いローディー';
+  }
+
+  async function clear(score, won) {
+    hud.classList.remove('on');
+    let best = score;
+    try {
+      best = Math.max(score, +localStorage.getItem('yorimichi-ep1-best') || 0);
+      localStorage.setItem('yorimichi-ep1-best', best);
+    } catch { /* 保存できない環境では今回の記録だけ */ }
+    const snowmen = 1 + (tried.has('stone') ? 1 : 0) + (tried.has('sign') ? 1 : 0);
+    $('rank').innerHTML = `連打 <b>${score}回</b>（ベスト ${best}回）・雪だるま ${snowmen}/3<br>称号：<b>${rankOf(score)}</b>`;
+    playBgm('fanfare');
+    if (navigator.vibrate) navigator.vibrate(60);
+    flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on');
+    await setScene('band', 'zoom');
+    item.querySelectorAll('.spark').forEach(e => e.remove());
+    item.hidden = false;
+    item.style.animation = 'none'; void item.offsetWidth; item.style.animation = '';
+    for (let i = 0; i < 12; i++) {
+      const a = i / 12 * Math.PI * 2, r = 70 + Math.random() * 50, sp = document.createElement('i');
+      sp.className = 'spark';
+      sp.style.cssText = `--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r * .5}px;animation-delay:${.15 + Math.random() * .2}s`;
+      item.appendChild(sp);
+    }
+    await say(won
+      ? `スティックが ドラムに 戻った！\n${name('ドラマー')}「やるじゃん。札幌で会おう！」`
+      : `スティックは 戻った！ ……勝負には 負けたけど。\n${name('ドラマー')}「本番は 負けないぜ！」`);
+    lastResult = { score, best, won, rank: rankOf(score) };
+    card.classList.add('ending');
+    endbox.hidden = false;
+    const again = choices([{ id: 'again', label: 'もう一度 あそぶ', cls: 'main' }]);
+    const c = await again;
+    if (c === 'again') { endbox.hidden = true; card.classList.remove('ending'); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); title(); }
+  }
+
+  // ---- シェア（応援診断と同じ流れ：FB は投稿文をコピーしてから開く） ----
+  const GAME_URL = 'https://ryutancamp.github.io/mamiyo-yorimichi-quest/';  // 公開 URL（空にすると文章だけをシェア）
+  const endbox = $('endbox'), card = document.querySelector('.card');
+  let lastResult = null;
+  function shareText() {
+    const r = lastResult || { score: 0, rank: '' };
+    const result = r.won ? `雪だるまとのドラム連打勝負に ${r.score}回で勝った！`
+      : r.score > 0 ? `雪だるまとのドラム連打勝負、${r.score}回で負けた…😂`
+      : '雪だるまとのドラム連打勝負、一度も叩けず完敗😂';
+    return [
+      '🥁 マミヨバンド 寄り道クエスト',
+      '第1話「なくなったスティック」をクリア！',
+      result,
+      `称号は「${r.rank}」`,
+      'あなたは何回叩ける？',
+      '',
+      '札幌ライブ 2027.1.16（土）BESSIE HALL',
+      '#マミヨバンド #寄り道クエスト #札幌ライブ #Reyou',
+      '（ファン作成・非公式ゲーム）',
+    ].join('\n');
+  }
+  // X は 280（日本語は1字2）まで。URL（+24）を付けても収まる短い版
+  function xText() {
+    const r = lastResult || { score: 0, rank: '' };
+    const result = r.won ? `雪だるまとの連打勝負に${r.score}回で勝った！`
+      : r.score > 0 ? `雪だるまとの連打勝負、${r.score}回で負けた…😂`
+      : '雪だるまとの連打勝負、一度も叩けず完敗😂';
+    return [
+      '🥁 マミヨバンド寄り道クエスト 第1話クリア！',
+      result,
+      `称号「${r.rank}」`,
+      'あなたは何回叩ける？',
+      '#マミヨバンド #寄り道クエスト #札幌ライブ 1/16',
+      '（ファン作成・非公式）',
+    ].join('\n');
+  }
+  const withUrl = t => GAME_URL ? `${t}\n▼ あなたも挑戦！\n${GAME_URL}` : t;
+  // 試験用：結果ごとのシェア文
+  window.__quest.share = r => { const keep = lastResult; lastResult = r; const t = { long: shareText(), x: xText() }; lastResult = keep; return t; };
+  function openShare(url) {
+    const w = window.open(url, '_blank');
+    if (w) { try { w.opener = null; } catch {} } else location.href = url;
+  }
+  function toast(msg) {
+    let t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('on'), 2200);
+  }
+  function copyText(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy'); ta.remove();
+      if (ok) return true;
+    } catch {}
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).catch(() => {}); return true; }
+    return false;
+  }
+  $('shX').addEventListener('click', () => {
+    const u = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(xText()) + (GAME_URL ? '&url=' + encodeURIComponent(GAME_URL) : '');
+    openShare(u);
+  });
+  $('shLine').addEventListener('click', () => openShare('https://line.me/R/share?text=' + encodeURIComponent(withUrl(shareText()))));
+  $('shFb').addEventListener('click', () => {
+    const copied = copyText(withUrl(shareText()));
+    if (copied) toast('投稿文をコピーしました 📋 貼り付けてね');
+    openShare(GAME_URL ? 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(GAME_URL) : 'https://www.facebook.com/');
+  });
+
+  title();
+})();
+</script>
+</body>
+</html>
