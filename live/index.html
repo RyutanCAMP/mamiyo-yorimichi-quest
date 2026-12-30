@@ -18,7 +18,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 #door.open .l{transform:translateX(-101%)}#door.open .r{transform:translateX(101%)}#door.open{pointer-events:none}
 #ticket{position:relative;width:min(82vw,350px);background:#f3f6ff;color:#0b1748;border-radius:12px;text-align:left;box-shadow:0 18px 50px #000a;transition:.35s;display:block;padding:0}
 #ticket .m{padding:22px 22px 18px}#ticket small{font-weight:700;letter-spacing:.04em;color:#3a52a8}
-#ticket h1{font-size:30px;line-height:1.25;margin:6px 0 4px;font-weight:900}#ticket .d{font-size:22px;font-weight:900}
+#ticket h1{font-size:30px;line-height:1.25;margin:6px 0 4px;font-weight:900}#ticket .d{font-size:19px;font-weight:900;line-height:1.3}#ticket .d b{font-size:30px;color:#d61f2c}#ticket i,#when i{font-style:normal}#when{text-align:center;color:#fff;display:grid;gap:0;padding-bottom:6px}#when span{font-size:18px;font-weight:700}#when b{font-size:38px;line-height:1.2;font-weight:900;color:var(--gold)}#when small{font-size:14px;color:var(--ice)}
 #ticket .mb{font-size:13px;font-weight:700;color:#3a52a8;margin:2px 0 6px}#ticket .un{font-weight:500;font-size:10px;margin:0 0 6px;color:#7f8bb0}#ticket .s{border-top:3px dashed #a9b9e6;padding:16px 22px;font-weight:900;font-size:19px;display:flex;justify-content:space-between;color:#fff;background:var(--red);border-radius:0 0 12px 12px;transition:.5s .05s}
 #door.torn .s{transform:translateY(120px) rotate(14deg);opacity:0}#door.open #dl{opacity:0}#door.open #ticket{opacity:0;transform:scale(1.25)}
 /* stage */
@@ -52,7 +52,7 @@ canvas{position:fixed;inset:0;z-index:36;pointer-events:none;width:100%;height:1
 @media(prefers-reduced-motion:reduce){#rays,.play .p{animation:none}}
 </style></head><body>
 <div id="app"><div id="stage"><div id="rays"></div><img id="logo" alt="マミヨバンド"><div id="band"></div><div id="fr"></div></div>
-<div id="panel"><div id="cd"><span id="cl">配信スタートまで</span><b id="ct">--:--:--</b></div>
+<div id="panel"><div id="when"><span><i id="td">今日</i> 12月30日(水)</span><b>22:00スタート</b><small>りゅうたんのFacebookで生配信</small></div><div id="cd"><span id="cl">スタートまであと</span><b id="ct">--:--:--</b></div>
 <button id="hit"><i id="fill"></i><div><span id="ht">連打で友達をあつめる！</span><b><span id="n">0</span>人</b></div></button>
 <div class="st"><b>マミヨちゃんは24年前、<br>ドラマ主題歌でデビュー。</b><br>いま、マミヨバンドで<em>もう一度、挑戦中</em>。</div>
 <a class="go hear" href="https://linkco.re/qPa6F1zE" target="_blank" rel="noopener">♪ マミヨバンドを聴く<small>1st Album『Re:you』配信中</small></a>
@@ -61,7 +61,7 @@ canvas{position:fixed;inset:0;z-index:36;pointer-events:none;width:100%;height:1
 <div class="gig"><b>全国ツアーファイナル<br><em>凱旋＆バースデーライブ</em></b><br><span class="k">マミヨちゃんとRamBaarさんが札幌へ凱旋。しかもマミヨちゃんのバースデー！</span><br>2027年1月16日(土) 札幌BESSIE HALL<br>OPEN 18:00／START 18:30<br>前売り2,500円／当日3,000円（別途1ドリンク500円）<br>4組が出演。マミヨバンドは19:55ごろの予定<a class="go hear" id="tk" href="https://mamiyobandsapporo.peatix.com/" target="_blank" rel="noopener">チケットを見る</a></div>
 <div class="gig"><b>最高の仲間、MBB</b><br>12/29のオンライン忘年会には、マミヨちゃんと村上さん（むらりん）も来てくれました。次は新年会を予定中！<br>札幌に行けない人は、オンラインボラスタも募集中です。<br><small>ミニ・マミヨバンド制作：ゆみっくす</small><br><small class="uo">ファンによる非公式の応援企画です</small></div>
 <p class="mk">このページとBGMは、AIといっしょに作りました。<br>BGMはマミヨバンドの曲ではありません。</p></div></div>
-<div id="door"><div class="leaf l"></div><div class="leaf r"></div><img id="dl" alt="" style="position:absolute;top:13%;width:min(74vw,330px);transition:.35s;filter:drop-shadow(0 0 14px #2f7bff)"><button id="ticket"><div class="m"><small>Facebookライブ</small><h1>MBB応援配信</h1><p>友達100人できました企画</p><p class="mb">MBB＝マミヨバンドを応援する仲間たち</p><p class="mb un">ファンによる非公式の応援企画です</p><p class="d">12.30 WED 22:00〜</p></div><div class="s"><span>タップして入場（音が出ます）</span></div></button></div>
+<div id="door"><div class="leaf l"></div><div class="leaf r"></div><img id="dl" alt="" style="position:absolute;top:13%;width:min(74vw,330px);transition:.35s;filter:drop-shadow(0 0 14px #2f7bff)"><button id="ticket"><div class="m"><small>Facebookライブ</small><h1>MBB応援配信</h1><p>友達100人できました企画</p><p class="mb">MBB＝マミヨバンドを応援する仲間たち</p><p class="mb un">ファンによる非公式の応援企画です</p><p class="d"><i id="te">今日 </i>12月30日(水)<br><b>22:00スタート</b></p></div><div class="s"><span>タップして入場（音が出ます）</span></div></button></div>
 <div id="modal"><div><img id="mi" alt=""><h2>100人<br>あつまった！</h2><p>あつめてくれてありがとう！<br>この勢いのまま、22時の配信で会いましょう。</p><button class="go" id="ms">友達に教える</button><button id="mx" style="padding:10px;font-weight:700">ステージに戻る</button></div></div>
 <canvas id="cv"></canvas>
 <script>
@@ -109,7 +109,7 @@ document.addEventListener('visibilitychange',()=>{if(!A)return;if(document.hidde
 async function share(){const u=location.href.split('#')[0],t='【12/30 22時】MBB応援配信！友達を100人あつめてね';if(navigator.share){try{await navigator.share({title:document.title,text:t,url:u})}catch(e){}}else open('https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(u),'_blank')}
 $('bl').onclick=share;$('ms').onclick=share;
 // ---- countdown
-function tick(){const t=Date.now();let d;if(t<START){d=START-t;$('cl').textContent='配信スタートまで'}else if(t<END){$('cl').textContent='ただいま配信中！';$('ct').textContent='LIVE';$('go').textContent='今すぐ配信を見る';return}else if(t<GIG){d=GIG-t;$('cl').textContent='札幌ライブまで';$('go').textContent='配信をふり返る'}else{$('cl').textContent='';$('ct').textContent='ありがとう！';return}
+function tick(){const t=Date.now();let d;const dy=new Date(t+9*36e5).toISOString().slice(0,10)=='2026-12-30';$('td').textContent=dy?'今日':'';$('te').textContent=dy?'今日 ':'';if(t>=END)$('when').style.display='none';if(t<START){d=START-t;$('cl').textContent='スタートまであと'}else if(t<END){$('cl').textContent='ただいま配信中！';$('ct').textContent='LIVE';$('go').textContent='今すぐ配信を見る';return}else if(t<GIG){d=GIG-t;$('cl').textContent='札幌ライブまで';$('go').textContent='配信をふり返る'}else{$('cl').textContent='';$('ct').textContent='ありがとう！';return}
  const s=Math.floor(d/1e3),D=Math.floor(s/86400),p=x=>String(x).padStart(2,'0');$('ct').textContent=(D?D+'日 ':'')+p(Math.floor(s/3600)%24)+':'+p(Math.floor(s/60)%60)+':'+p(s%60)}tick();setInterval(tick,1000);
 // ---- confetti
 const cv=$('cv'),x=cv.getContext('2d');let P=[],raf=0;function burst(k){if(calm)k=Math.min(k,20);cv.width=innerWidth;cv.height=innerHeight;for(let i=0;i<k;i++)P.push({x:cv.width/2+(Math.random()-.5)*cv.width*.7,y:cv.height*.35,u:(Math.random()-.5)*13,v:-Math.random()*13-3,r:Math.random()*6,s:4+Math.random()*7,c:['#dce9ff','#5aa6ff','#ffd678','#9a80ff'][i%4]});if(!raf)raf=requestAnimationFrame(draw)}
