@@ -19,7 +19,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 #ticket{position:relative;width:min(82vw,350px);background:#f3f6ff;color:#0b1748;border-radius:12px;text-align:left;box-shadow:0 18px 50px #000a;transition:.35s;display:block;padding:0}
 #ticket .m{padding:22px 22px 18px}#ticket small{font-weight:700;letter-spacing:.04em;color:#3a52a8}
 #ticket h1{font-size:30px;line-height:1.25;margin:6px 0 4px;font-weight:900}#ticket .d{font-size:22px;font-weight:900}
-#ticket .mb{font-size:13px;font-weight:700;color:#3a52a8;margin:2px 0 6px}#ticket .s{border-top:3px dashed #a9b9e6;padding:16px 22px;font-weight:900;font-size:19px;display:flex;justify-content:space-between;color:#fff;background:var(--red);border-radius:0 0 12px 12px;transition:.5s .05s}
+#ticket .mb{font-size:13px;font-weight:700;color:#3a52a8;margin:2px 0 6px}#ticket .un{font-weight:500;font-size:10px;margin:0 0 6px;color:#7f8bb0}#ticket .s{border-top:3px dashed #a9b9e6;padding:16px 22px;font-weight:900;font-size:19px;display:flex;justify-content:space-between;color:#fff;background:var(--red);border-radius:0 0 12px 12px;transition:.5s .05s}
 #door.torn .s{transform:translateY(120px) rotate(14deg);opacity:0}#door.open #dl{opacity:0}#door.open #ticket{opacity:0;transform:scale(1.25)}
 /* stage */
 #stage{position:relative;aspect-ratio:1/1.02;width:100%;background:center/cover;overflow:hidden;flex:none}
@@ -43,6 +43,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .go small{display:block;font-size:13px;font-weight:700;margin-top:3px}.hear{background:var(--gold);color:#0b1748}.sub{background:none;border:2px solid var(--gold);color:var(--gold);padding:12px;font-size:16px}.st{font-size:16px;line-height:1.7;color:var(--ice)}.st b{color:#fff}.st em{font-style:normal;font-weight:900;color:var(--gold)}
 .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.row>*{border:1.5px solid #4766c4;border-radius:12px;padding:12px 4px;text-align:center;font-weight:700;font-size:14px}
 .gig{border-top:1px solid #30499c;padding-top:14px;line-height:1.75;font-size:15px;color:var(--ice)}.gig b{color:#fff;font-size:17px}.gig small{font-size:12px}
+.gig em{font-style:normal;color:var(--gold);font-size:1.25em}.gig .on{display:inline-block;margin-top:10px}.uo{opacity:.55;font-size:10px!important}
 #ai{background:#fff;color:#0b1748;border-radius:16px;padding:20px 18px 0;margin-top:4px;overflow:hidden}#ai h2{font-size:20px;line-height:1.5;font-weight:900}#ai em{font-style:normal;color:#1d44c8}#ai p{font-size:15px;line-height:1.75;margin:8px 0 12px}.aw{display:grid;grid-template-columns:88px 1fr 62px;gap:10px;align-items:center}.aw #rf{width:88px;display:block;align-self:end}.aw .go{background:#1d44c8;color:#fff;font-size:15px;padding:14px 4px;white-space:nowrap}.aw #q{width:62px;height:62px;image-rendering:pixelated}
 /* penlight */
 #pen{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;justify-content:space-between;align-items:center;padding:28px 20px;font-weight:900;text-shadow:0 2px 12px #0009}
@@ -60,9 +61,10 @@ canvas{position:fixed;inset:0;z-index:36;pointer-events:none;width:100%;height:1
 <a class="go sub" href="https://www.youtube.com/watch?v=2v0O5VWttMw" target="_blank" rel="noopener">アルバムの試聴動画を見る</a>
 <a class="go" id="go" href="https://www.facebook.com/ryuta.karakawa/" target="_blank" rel="noopener">りゅうたんのFacebookを開く</a>
 <div class="row"><button id="bp">ペンライト</button><button id="bs">音を消す</button><button id="bl">友達に教える</button></div>
-<div class="gig"><b>マミヨバンド ツアーファイナル「Re:you」</b><br>2027年1月16日(土) 札幌BESSIE HALL<br>OPEN 18:00／START 18:30<br>前売り2,500円／当日3,000円（別途1ドリンク500円）<br><small>ミニ・マミヨバンド制作：ゆみっくす</small></div>
+<div class="gig"><b>全国ツアーファイナル<br><em>凱旋＆バースデーライブ</em></b><br><span class="k">マミヨさんとRamBaarさんが札幌へ凱旋。しかもマミヨさんのバースデー！</span><br>2027年1月16日(土) 札幌BESSIE HALL<br>OPEN 18:00／START 18:30<br>前売り2,500円／当日3,000円（別途1ドリンク500円）</div>
+<div class="gig"><b>最高の仲間、MBB</b><br>12/29は、マミヨさんと「むらりん」こと村上さんも来てくれて、オンライン忘年会をしました。次は新年会を予定中！<br><b class="on">札幌に行けない人へ</b><br>オンラインボラスタも募集中。気になる人は、配信のコメントで教えてね。<br><small>ミニ・マミヨバンド制作：ゆみっくす</small><br><small class="uo">ファンによる非公式の応援企画です</small></div>
 <section id="ai"><h2>このページも、流れている曲も、<br><em>AIといっしょに作りました。</em></h2><p>「AIって難しそう」と思っている人ほど、びっくりするはず。作り方は、りゅうたんが教えます。</p><div class="aw"><img id="rf" alt="りゅうたん"><a class="go" href="https://ryutan-ai.ryutan-camp.workers.dev/" target="_blank" rel="noopener">りゅうたんAIで学ぶ</a><img id="q" alt="りゅうたんAIのHPのQRコード"></div></section></div></div>
-<div id="door"><div class="leaf l"></div><div class="leaf r"></div><img id="dl" alt="" style="position:absolute;top:13%;width:min(74vw,330px);transition:.35s;filter:drop-shadow(0 0 14px #2f7bff)"><button id="ticket"><div class="m"><small>Facebookライブ</small><h1>MBB応援配信</h1><p>友達100人できました企画</p><p class="mb">MBB＝マミヨバンドを応援する仲間たち</p><p class="d">12.30 WED 22:00〜</p></div><div class="s"><span>タップして入場（音が出ます）</span></div></button></div>
+<div id="door"><div class="leaf l"></div><div class="leaf r"></div><img id="dl" alt="" style="position:absolute;top:13%;width:min(74vw,330px);transition:.35s;filter:drop-shadow(0 0 14px #2f7bff)"><button id="ticket"><div class="m"><small>Facebookライブ</small><h1>MBB応援配信</h1><p>友達100人できました企画</p><p class="mb">MBB＝マミヨバンドを応援する仲間たち</p><p class="mb un">ファンによる非公式の応援企画です</p><p class="d">12.30 WED 22:00〜</p></div><div class="s"><span>タップして入場（音が出ます）</span></div></button></div>
 <div id="pen"><p>画面をタップで色チェンジ</p><h2 id="pt">MBB</h2><button id="px">とじる</button></div>
 <div id="modal"><div><img id="mi" alt=""><h2>友達100人<br>できました！</h2><p>あつめてくれてありがとう！<br>この勢いのまま、22時の配信で会いましょう。</p><a class="go hear" href="https://linkco.re/qPa6F1zE" target="_blank" rel="noopener">♪ マミヨバンドを聴く</a><button class="go" id="ms">友達に教える</button><button id="mx" style="padding:10px;font-weight:700">ステージに戻る</button></div></div>
 <canvas id="cv"></canvas>
